@@ -3,7 +3,7 @@ export const SUBLINE = "Growth and social media marketer. Most recently the only
 
 /** The three results under the headline on Home, each linking to its case study. */
 export const PROOF = [
-  { value: "13,000+ sign-ups", context: "Game launch, as the only marketer", to: "/work/presidential" },
+  { value: "13,000+ players", context: "Game launch, as the only marketer", to: "/work/presidential" },
   { value: "CA$2,513 raised", context: "Against a CA$2,500 goal", to: "/work/cyclewithtayo" },
   { value: "500+ sales", context: "FazzyD clothing label", to: "/work/fazzy-d" },
 ];

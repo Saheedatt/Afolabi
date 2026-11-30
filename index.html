@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#fbfbf7" />
     <script>
       // apply the saved colour mode (Paper or Blue) before anything paints
+      document.documentElement.classList.add("js");
       try {
         document.documentElement.dataset.palette = localStorage.getItem("palette") === "shirt" ? "shirt" : "marker";
       } catch (e) {

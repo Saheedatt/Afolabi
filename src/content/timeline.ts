@@ -22,7 +22,7 @@ export interface Entry {
 
 export const TIMELINE: Entry[] = [
   { year: "2026", title: "Growth & Social Media Marketer", org: "Presidential Labs · Remote, full-time", when: "Oct 2026 to Nov 2026", cats: ["marketing", "community"], points: [
-    "Led marketing from launch as the sole marketer for Presidential, a free multiplayer strategy game across iOS, Android and web, which reached more than 13,000 sign-ups from launch to November 2026 (game dashboard, guest players included).",
+    "Led marketing from launch as the sole marketer for Presidential, a free multiplayer strategy game across iOS, Android and web, which reached 13,000+ players (sign-ups and guest players) in two months. The role ended when the project's funding ran out.",
     "Set up and ran paid campaigns on Meta, Reddit and X; daily sign-ups were 2 to 3x higher on days the campaigns were active.",
     "Grew TikTok content to 11.5K views in two months, with 39% of views originating from search through keyword-led captions and on-screen text. Top video generated 7.2K views.",
     "Made 20+ videos and creative assets using a code-based workflow, including gameplay ads, feature explainers and original music.",
@@ -35,7 +35,7 @@ export const TIMELINE: Entry[] = [
     "Increased Instagram impressions from under 5,000 to over 35,000 within seven weeks of taking over account management.",
     "Raised CA$2,513.90 against a CA$2,500 target, up from about CA$500 in four weeks, through community-focused content and campaign promotion.",
     "Grew the Instagram account by 84 followers while developing a multi-format content strategy across reels, carousels and stories, building a consistent voice around cycling, HIV advocacy and community impact." ] },
-  { year: "2026", title: "Bachelor of Physiotherapy", org: "University of Lagos", when: "2026", cats: ["physio", "education"], points: [] },
+  { year: "2026", title: "Bachelor of Physiotherapy", org: "University of Lagos", when: "2026 (expected)", cats: ["physio", "education"], points: [] },
   { year: "2025", title: "Lead Community Manager", org: "HerPhysio Movement · Lagos", when: "May 2025 to Nov 2025", cats: ["community", "physio"], points: [
     "Led an 8-person volunteer team supporting a community of about 180 members and a webinar network of more than 300 physiotherapists; hosted and moderated biweekly webinars." ] },
   { year: "2025", title: "SheFi Scholar", org: "Season 13", when: "Feb 2025 to May 2025", cats: ["education"], points: [] },

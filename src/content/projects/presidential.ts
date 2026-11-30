@@ -21,8 +21,8 @@ export const presidential: Project = {
   coverTone: "blue",
   headlineMetric: {
     value: "13,000+",
-    label: "sign-ups from launch to November 2026, as the only marketer",
-    note: "Game dashboard; includes guest players",
+    label: "players from launch to November 2026, as the only marketer",
+    note: "Sign-ups and guest players, from the game dashboard",
     status: "verified",
   },
   hero: {
@@ -216,8 +216,8 @@ export const presidential: Project = {
         {
           type: "metrics",
           items: [
-            { value: "13,000+", label: "sign-ups from launch to November 2026, as the only marketer", note: "Game dashboard; includes guest players", status: "verified" },
-            { value: "81%", label: "of sign-ups started playing (began a term)", note: "Game dashboard", status: "verified" },
+            { value: "13,000+", label: "players from launch to November 2026, as the only marketer", note: "Sign-ups and guest players, from the game dashboard", status: "verified" },
+            { value: "81%", label: "of players made at least one move in the game", note: "All players, guests included, from the game dashboard", status: "verified" },
           ],
         },
         {

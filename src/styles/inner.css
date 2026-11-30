@@ -118,7 +118,8 @@
   --from: 50px;
   --rise: 0px;
 }
-.reveal.in {
+.reveal.in,
+html:not(.js) .reveal {
   opacity: 1;
   transform: rotate(var(--tilt, 0deg));
 }

@@ -17,15 +17,15 @@ const EXPERTISE = [
 const APPROACH = [
   {
     title: "Ask questions first",
-    body: "Understand the business, its goals, its audience and what has or hasn't worked before. I want to know what we're working towards before deciding how to get there.",
+    body: "Before planning anything, I want to understand the business, the audience and what's been tried. On cyclewithTayo, a conversation about his last rally turned up the angle the whole campaign ran on: how few Black riders there were.",
   },
   {
     title: "Research, explore and test",
-    body: "I don't assume I already have all the answers. I research unfamiliar markets, look for ideas worth exploring, try different approaches and learn as I go.",
+    body: "Presidential was my first gaming project. Instead of guessing, I studied similar games and their ads, spent time in their communities, and tested Meta, Reddit and X before recommending where the budget should go.",
   },
   {
     title: "Keep refining",
-    body: "I pay attention to what's working, what's falling short and why. I use the data, feedback and whatever else I can learn to make the next iteration better. I'm rarely satisfied with leaving things at the first attempt.",
+    body: "A FazzyD video once got about 100 likes and no sales. Since then I judge work by what people do after they see it. On Presidential, that meant rebuilding videos around real gameplay when the first versions didn't land.",
   },
 ];
 
