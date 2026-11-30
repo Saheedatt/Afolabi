@@ -141,7 +141,7 @@ export const presidential: Project = {
         {
           type: "text",
           body: [
-            "I set up and ran paid campaigns on Meta, Reddit and X, made the creatives for them and watched how they performed.",
+            "I set up and ran paid campaigns on Meta, Reddit and X, made the creatives for them and watched how they performed. In October I spent about $1.9k: $909 on Reddit, about $785 on Meta and $160 on X.",
             "Most of the testing, on audiences and creatives, ran on Meta. Reddit and X got smaller tests to see whether they were worth more budget.",
           ],
         },
@@ -195,7 +195,6 @@ export const presidential: Project = {
             { value: "11.5K", label: "TikTok views from zero in two months", status: "verified" },
             { value: "39%", label: "of TikTok views came from search", status: "verified" },
             { value: "198%", label: "growth in Instagram reach in 28 days", status: "verified" },
-            { value: "85%", label: "average watch-through on a YouTube playthrough", note: "On a small number of views", status: "verified" },
           ],
         },
         {

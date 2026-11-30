@@ -23,7 +23,7 @@ export interface Entry {
 export const TIMELINE: Entry[] = [
   { year: "2026", title: "Growth & Social Media Marketer", org: "Presidential Labs · Remote, full-time", when: "Oct 2026 to Nov 2026", cats: ["marketing", "community"], points: [
     "Led marketing from launch as the sole marketer for Presidential, a free multiplayer strategy game across iOS, Android and web, which reached 13,000+ players (sign-ups and guest players) in two months. The role ended when the project's funding ran out.",
-    "Set up and ran paid campaigns on Meta, Reddit and X; daily sign-ups were 2 to 3x higher on days the campaigns were active.",
+    "Set up and ran paid campaigns on Meta, Reddit and X (about $1.9k in October); daily sign-ups were 2 to 3x higher on days the campaigns were active.",
     "Grew TikTok content to 11.5K views in two months, with 39% of views originating from search through keyword-led captions and on-screen text. Top video generated 7.2K views.",
     "Made 20+ videos and creative assets using a code-based workflow, including gameplay ads, feature explainers and original music.",
     "Built r/playpresidential from zero to 45 members, 63 posts and 114 comments in six weeks, with players posting their own questions about the game.",
