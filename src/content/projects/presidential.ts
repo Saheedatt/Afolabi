@@ -142,14 +142,13 @@ export const presidential: Project = {
           type: "text",
           body: [
             "I set up and ran paid campaigns on Meta, Reddit and X, made the creatives for them and watched how they performed. In October I spent about $1.9k: $909 on Reddit, about $785 on Meta and $160 on X.",
-            "Most of the testing, on audiences and creatives, ran on Meta. Reddit and X got smaller tests to see whether they were worth more budget.",
+            "Most of the audience and creative tests ran on Meta, though Reddit took the largest share of the spend. X got a smaller test.",
           ],
         },
         {
           type: "metrics",
           items: [
             { value: "2 to 3x", label: "daily sign-ups on days paid campaigns ran", status: "verified" },
-            { value: "~$5", label: "per sign-up reported by Meta", note: "Meta's own count, which we couldn't check against the game's data", status: "verified" },
           ],
         },
         {
