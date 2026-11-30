@@ -17,7 +17,7 @@ const EXPERTISE = [
 const APPROACH = [
   {
     title: "Ask questions first",
-    body: "Before planning anything, I want to understand the business, the audience and what's been tried. On cyclewithTayo, a conversation about his last rally turned up the angle the whole campaign ran on: how few Black riders there were.",
+    body: "Before planning anything, I want to understand the business, the audience and what's been tried. On cyclewithTayo, a conversation about his last rally turned up the angle the whole campaign ran on.",
   },
   {
     title: "Research, explore and test",
