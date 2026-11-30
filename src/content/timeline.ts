@@ -1,6 +1,6 @@
 /**
- * The full work history for /timeline, newest first. Bullets are the CV's wording
- * (the CV now reads "held 85%" too); she/her/them uses the site's own line.
+ * The full work history for /timeline, newest first. Bullets are the CV's wording;
+ * she/her/them isn't on the CV and uses the site's own line.
  */
 export type Category = "marketing" | "community" | "physio" | "education";
 
@@ -22,10 +22,10 @@ export interface Entry {
 
 export const TIMELINE: Entry[] = [
   { year: "2026", title: "Growth & Social Media Marketer", org: "Presidential Labs · Remote, full-time", when: "Oct 2026 to Nov 2026", cats: ["marketing", "community"], points: [
-    "Led marketing from launch as the sole marketer for Presidential, a free multiplayer strategy game across iOS, Android and web, which grew to more than 10,000 sign-ups within its first two months.",
-    "Ran paid campaigns on Meta, Reddit and X and daily sign-ups were 2–3x higher on days the campaigns were active.",
+    "Led marketing from launch as the sole marketer for Presidential, a free multiplayer strategy game across iOS, Android and web, which reached more than 13,000 sign-ups from launch to November 2026 (game dashboard, guest players included).",
+    "Set up and ran paid campaigns on Meta, Reddit and X; daily sign-ups were 2 to 3x higher on days the campaigns were active.",
     "Grew TikTok content to 11.5K views in two months, with 39% of views originating from search through keyword-led captions and on-screen text. Top video generated 7.2K views.",
-    "Made 20+ videos and creative assets using a code-based workflow, including gameplay ads, feature explainers and original music. A YouTube gameplay video held 85% average watch-through.",
+    "Made 20+ videos and creative assets using a code-based workflow, including gameplay ads, feature explainers and original music.",
     "Built r/playpresidential from zero to 45 members, 63 posts and 114 comments in six weeks, with players posting their own questions about the game.",
     "Grew Instagram reach by 198% in 28 days, with 91% of views coming from non-followers.",
     "Found that most ad spend couldn't be traced to sign-ups, then wrote a measurement plan, set up Google Analytics and tested the Meta and Reddit pixels.",
@@ -41,7 +41,7 @@ export const TIMELINE: Entry[] = [
   { year: "2025", title: "SheFi Scholar", org: "Season 13", when: "Feb 2025 to May 2025", cats: ["education"], points: [] },
   { year: "2024", title: "Frontend Engineering Certificate", org: "AltSchool Africa", when: "2024", cats: ["education"], points: [] },
   { year: "2024", title: "Co-ran she/her/them", org: "A community for women at LUTH", when: "2024 to 2026", cats: ["community"], points: [
-    "A community for women at LUTH that I ran with my friends for more than a year: a safe space to ask about romance, sex, identity, work and anything else, where we also shared the work opportunities we came across." ] },
+    "My friends and I noticed a gap at LUTH and decided to fill it. We created a community for the women there, a safe space to talk about things and ask questions, and 638 women joined. We had weekly topics and activities, and we shared opportunities with each other as we came across them." ] },
   { year: "2022", title: "Social Media Manager", org: "Freelance · Lagos, Nigeria", when: "Feb 2022 to Dec 2025", cats: ["marketing"], points: [
     "FazzyD (Fashion): Built the brand's Instagram, X and Pinterest presence from launch, supporting growth to more than 500 sales. Developed content around the founder's transition into a lifestyle personal brand.",
     "2702 Cakes (Food): Launched the brand's TikTok account, producing organic videos that surpassed 30K views. Ran TikTok campaigns for Valentine's Day and Girlfriends' Day that generated direct orders.",

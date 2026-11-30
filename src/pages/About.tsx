@@ -6,26 +6,12 @@ import { CvLink } from "../components/CvLink";
 import { HobbyPanel, type PanelKind } from "../components/HobbyPanel";
 
 const EXPERTISE = [
-  {
-    title: "Content & social",
-    colour: "--h1",
-    items: ["Social media strategy", "Content strategy & planning", "Copywriting & storytelling", "Creative direction", "Community management"],
-  },
-  {
-    title: "Marketing & growth",
-    colour: "--h2",
-    items: ["Digital marketing", "Audience research", "Campaign development", "Acquisition & growth experiments", "Go-to-market strategy"],
-  },
-  {
-    title: "Research & performance",
-    colour: "--h3",
-    items: ["Marketing research", "Channel & performance analysis", "Reporting & insights", "Testing & optimisation"],
-  },
-  {
-    title: "Creative & production",
-    colour: "--h4",
-    items: ["Short-form video", "Visual content & carousels", "Creative development", "Canva", "CapCut"],
-  },
+  { name: "Paid social acquisition", colour: "--h1" },
+  { name: "Short-form video", colour: "--h2" },
+  { name: "Channel strategy", colour: "--h3" },
+  { name: "Community building", colour: "--h4" },
+  { name: "Measurement and tracking setup", colour: "--h5" },
+  { name: "Audience research", colour: "--h6" },
 ];
 
 const APPROACH = [
@@ -112,12 +98,11 @@ export function About() {
             about different ways to approach it.
           </p>
           <p className="reveal">
-            Outside marketing, I'm also a{" "}
+            I'm finishing my{" "}
             <Link to="/physio" className="bit" style={{ "--c": "var(--h6)" } as CSSProperties}>
-              physiotherapist
-            </Link>
-            . I love doing the maths of patient management, especially biomechanics and kinesiology, and figuring out how one
-            movement or action influences another in the body.
+              physiotherapy degree
+            </Link>{" "}
+            at the University of Lagos, and I do marketing alongside it.
           </p>
           <p className="reveal">
             When I'm not working, I'm usually {hobby("books", "--h3", "reading a book")}, listening to my favourite{" "}
@@ -153,20 +138,13 @@ export function About() {
         <h2 id="skills-title" className="sec-title">
           <span>Areas of expertise</span>
         </h2>
-        <div className="skills">
-          {EXPERTISE.map((g) => (
-            <div key={g.title} className="reveal" style={{ "--c": `var(${g.colour})` } as CSSProperties}>
-              <h3>
-                <span>{g.title}</span>
-              </h3>
-              <ul>
-                {g.items.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
+        <ul className="skills is-flat">
+          {EXPERTISE.map((e) => (
+            <li key={e.name} className="reveal" style={{ "--c": `var(${e.colour})` } as CSSProperties}>
+              <span>{e.name}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="sec" style={{ "--c": "var(--h4)" } as CSSProperties} aria-labelledby="tools-title">

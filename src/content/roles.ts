@@ -34,7 +34,7 @@ const SHORT = {
   },
   shehers: {
     title: "she/her/them",
-    line: "A community for women at LUTH that I ran with my friends for more than a year: a safe space to ask about romance, sex, identity, work and anything else, where we also shared the work opportunities we came across.",
+    line: "My friends and I noticed a gap at LUTH and decided to fill it. We created a community for the women there, a safe space to talk about things and ask questions, and 638 women joined. We had weekly topics and activities, and we shared opportunities with each other as we came across them.",
   },
 } satisfies Record<string, ShortEntry>;
 

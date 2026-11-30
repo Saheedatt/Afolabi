@@ -172,6 +172,24 @@ button.bit::after {
   padding: 9px 0;
   font-size: 16px;
 }
+/* the six areas as one list, each name highlighted in its own colour */
+.skills.is-flat {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 26px;
+  padding: 0;
+  list-style: none;
+}
+.skills.is-flat li {
+  font-size: 18px;
+  font-weight: 700;
+}
+.skills.is-flat li span {
+  background: linear-gradient(transparent 55%, var(--c) 55% 95%, transparent 95%);
+}
+[data-palette="shirt"] .skills.is-flat li span {
+  background: none;
+  border-bottom: 3px solid var(--c);
+}
 
 .tools {
   width: 100%;
@@ -495,6 +513,9 @@ button.bit::after {
     grid-template-columns: 1fr;
   }
   .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skills.is-flat {
     grid-template-columns: 1fr 1fr;
   }
   .tools thead {

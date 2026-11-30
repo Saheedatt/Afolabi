@@ -20,9 +20,9 @@ export const presidential: Project = {
   },
   coverTone: "blue",
   headlineMetric: {
-    value: "10,000+",
-    label: "sign-ups in the first two months",
-    note: "People who signed up to play the game, from launch to November 2026",
+    value: "13,000+",
+    label: "sign-ups from launch to November 2026, as the only marketer",
+    note: "Game dashboard; includes guest players",
     status: "verified",
   },
   hero: {
@@ -46,7 +46,7 @@ export const presidential: Project = {
           body: [
             "Presidential was a new game with no established social audience or marketing presence to build on. I was responsible for developing that presence while figuring out how to introduce the game to people who might never have played it before.",
             "The game sits somewhere between strategy, politics and multiplayer gaming. The content had to make the mechanics interesting, show what made the game different and get people curious enough to try it.",
-            "I was also new to gaming. So instead of guessing what works for gaming audiences, I studied similar games and their ads, spent time in their communities, and asked the founders about the product, the players they wanted and what we were aiming for.",
+            "It was my first time working in the gaming ecosystem, so instead of guessing what works for gaming audiences, I studied similar games and their ads, spent time in their communities, and asked the founders about the product, the players they wanted and what we were aiming for.",
           ],
         },
       ],
@@ -61,7 +61,7 @@ export const presidential: Project = {
             "One of the first things I wanted to understand was what made Presidential interesting beyond its mechanics.",
             "I researched similar strategy games, looked at how they presented themselves, explored player conversations and paid attention to what players enjoyed or disliked about other games in the category.",
             "We had several things worth communicating: players governed real countries, decisions had consequences, other people were playing in the same world, and an AI cabinet kept things running while you were away.",
-            "The angle changed depending on who we were trying to reach. For strategy players, I wanted to highlight the mechanics and the multiplayer aspect. For people interested in politics, the decisions and their consequences could be the hook. For a more casual audience, I could make the content revolve around a relatable question, an interesting scenario or something that happened in the game.",
+            "The angle changed depending on who we were trying to reach. For strategy players, I wanted to highlight the mechanics and the multiplayer aspect. For people interested in politics, the decisions and their consequences seemed like a hook worth trying out. For a more casual audience, I could make the content revolve around a relatable question, an interesting scenario or something that happened in the game.",
           ],
         },
         {
@@ -78,11 +78,12 @@ export const presidential: Project = {
         {
           type: "text",
           body: [
-            "I didn't want every platform to become a dumping ground for the same content. Each needed a purpose, even if we were working with limited time and resources.",
-            "TikTok was my main channel for discovery. YouTube Shorts took the same videos to a second audience. Reddit was where people talked about the game and its mechanics, and where strategy players already spent time. Instagram and X carried content, announcements and updates.",
-            "Some posts introduced the game, some showed how it worked, and some were built to reach people who had never heard of it.",
+            "We posted the same videos across all the accounts. On some days a video went up on some apps and not others, but the content was shared.",
+            "Reddit worked differently. It was where people talked about the game and its mechanics, and where strategy players already spent time.",
+            "By the time I left, the accounts were past the brand-new stage and were reaching people who were interested in the game on each app. That was when I was about to start making different content for each platform.",
+            "Some posts introduced the game, some showed how it worked, and some were made for people who had never heard of it.",
             "I also set up recurring formats, including a weekly decision post, community conversations and posts on different parts of the gameplay. That kept us posting regularly without every post reading like an ad.",
-            "On each platform I wrote for how people find things there: captions and on-screen text built around the words they search for, in the formats that app favours.",
+            "I wrote captions and on-screen text around the words people search for, which is how TikTok started showing our videos in search.",
           ],
         },
         {
@@ -101,7 +102,7 @@ export const presidential: Project = {
           type: "text",
           body: [
             "I also made the creative myself, mostly short-form videos and static ads.",
-            "I built the videos in code with Claude Code and Remotion, including original music timed to the cuts. Over time I used more of the real game, such as gameplay, decision cards and game events, and fewer generic or simulated visuals.",
+            "I built the videos in code with Remotion in Claude Code, including original music timed to the cuts. Over time I used more of the real game, such as gameplay, decision cards and game events, and fewer generic or simulated visuals.",
           ],
         },
         {
@@ -140,24 +141,39 @@ export const presidential: Project = {
         {
           type: "text",
           body: [
-            "I also ran paid acquisition on Reddit, Meta and X: making the creatives, setting up the campaigns and watching how they performed.",
-            "Most of the audience and creative tests ran on Meta, while Reddit and X were tested as possible channels. I compared placements and campaigns to recommend where the budget should go.",
+            "I set up and ran paid campaigns on Meta, Reddit and X, made the creatives for them and watched how they performed.",
+            "Most of the testing, on audiences and creatives, ran on Meta. Reddit and X got smaller tests to see whether they were worth more budget.",
           ],
         },
         {
           type: "metrics",
           items: [
-            { value: "30%", label: "lower cost per sign-up on Facebook than Instagram", status: "verified" },
-            { value: "2 to 3x", label: "daily sign-ups on days paid campaigns ran", note: "Not every campaign in that period was mine", status: "verified" },
-            { value: "~$5", label: "per sign-up reported by Meta", note: "Platform-reported, not confirmed in the database", status: "verified" },
+            { value: "2 to 3x", label: "daily sign-ups on days paid campaigns ran", status: "verified" },
+            { value: "~$5", label: "per sign-up reported by Meta", note: "Meta's own count, which we couldn't check against the game's data", status: "verified" },
           ],
         },
         {
           type: "text",
           body: [
             "Tracking was the biggest problem.",
-            "A player could go from an ad to the website, download the app and only then sign up. Following that path across platforms and devices wasn't possible with the setup we had, so we couldn't tell how many sign-ups came from any one campaign.",
-            "I didn't want to make spending decisions on numbers we couldn't trust. So I recommended fixing tracking before spending more, and wrote the measurement plan to do it: tagged links, shared metric definitions and a weekly performance report.",
+            "We couldn't follow people from an ad to the website, let alone into the app. All we had were the numbers the ad platforms reported, and compared with the number of players we had, it was clear a lot was missing. It also meant we couldn't tell where to spend more money.",
+            "The game's admin dashboard showed how many people signed up and played. It couldn't tell us who brought in the most guests or players, where most of our players came from, or which posts worked best.",
+          ],
+        },
+        {
+          type: "funnel",
+          paths: [
+            { label: "Early path", steps: ["Ad", "Website", "Rule a country as a guest", "Sign up within 48 hours to keep progress"], lostAt: 1 },
+            { label: "Later path", steps: ["Ad", "App Store or Google Play on a phone, or the website on a laptop", "Sign up", "Rule a country"], lostAt: 1 },
+          ],
+          caption:
+            "Early on, people played as a guest on the website and had 48 hours to sign up to keep their progress. Later, we set up our ads to send people to the App Store or Google Play on their phone, or to the website on a laptop. In both cases we lost track of people once they left the ad, so a sign-up couldn't be tied to the campaign that brought it in.",
+        },
+        {
+          type: "text",
+          body: [
+            "I didn't want to make spending decisions on numbers we couldn't trust, so I recommended fixing tracking before spending more and wrote a measurement plan: tagged links, shared metric definitions and a weekly performance report.",
+            "We added UTM tags to our social links, and I set up Google Analytics and tested the Meta and Reddit pixels. When I left, the Google Analytics code hadn't been added to the game's codebase yet, and the rest of the tracking setup was still to be done.",
           ],
         },
       ],
@@ -179,12 +195,13 @@ export const presidential: Project = {
             { value: "11.5K", label: "TikTok views from zero in two months", status: "verified" },
             { value: "39%", label: "of TikTok views came from search", status: "verified" },
             { value: "198%", label: "growth in Instagram reach in 28 days", status: "verified" },
-            { value: "85%", label: "average watch-through on a YouTube playthrough", status: "verified" },
+            { value: "85%", label: "average watch-through on a YouTube playthrough", note: "On a small number of views", status: "verified" },
           ],
         },
         {
           type: "text",
           body: [
+            "YouTube opened later than the other accounts, and views stayed low: one video reached 259 views and most of the others got around 20. I was testing different pacing and hooks to find out why when the project ended.",
             "Across the channels I kept note of which videos brought in new viewers and which ones needed more context.",
             "I also followed people past social media, from finding the game to signing up and playing. A sign-up matters less if the person never plays, so I looked at what happened after sign-up as part of acquisition too.",
             "The same tracking gap applied here. I couldn't always connect a post or a campaign to a player, and I factored that into how I judged performance and what I recommended.",
@@ -197,6 +214,13 @@ export const presidential: Project = {
       title: "What came out of the work",
       blocks: [
         {
+          type: "metrics",
+          items: [
+            { value: "13,000+", label: "sign-ups from launch to November 2026, as the only marketer", note: "Game dashboard; includes guest players", status: "verified" },
+            { value: "81%", label: "of sign-ups started playing (began a term)", note: "Game dashboard", status: "verified" },
+          ],
+        },
+        {
           type: "text",
           body: [
             "In two months the game went from no marketing presence to an active presence on six platforms, a subreddit where players posted their own questions, recurring content formats, tested paid channels and a measurement plan the team could keep using.",
@@ -208,19 +232,31 @@ export const presidential: Project = {
     },
     {
       id: "next",
-      title: "What I'd explore next",
+      title: "What I'd test next",
       blocks: [
         {
           type: "text",
-          body: ["With more time, these were next on my list."],
+          body: ["With more time, these are the tests I'd have run next."],
         },
         {
           type: "list",
           items: [
-            { title: "Newsletter outreach", body: "Find gaming, strategy and gaming-adjacent newsletters that might be interested in featuring Presidential." },
-            { title: "Better ad tracking", body: "Fix attribution so we could see which channels brought in players and deserved more budget." },
-            { title: "Creator partnerships", body: "Work with creators whose audiences already play strategy and simulation games." },
-            { title: "UGC-style content", body: "Content in the style players make themselves: playthroughs, reactions and moments from their own games." },
+            {
+              title: "Newsletter outreach",
+              body: "Pitch Presidential to gaming and strategy newsletters, each with its own tagged link. I'd expect fewer sign-ups than from paid ads, but more of them to start playing, because readers chose to click. I'd watch sign-ups per newsletter and how many of those players began a term.",
+            },
+            {
+              title: "Better ad tracking",
+              body: "Send each ad through a link that keeps the campaign source when people move to the app store, then check one campaign's reported sign-ups against the game dashboard. I'd expect the gap between platform numbers and the dashboard to narrow enough to compare channels. I'd watch cost per sign-up by channel, counted in the game's own data.",
+            },
+            {
+              title: "Creator partnerships",
+              body: "Pay creators whose audiences already play strategy and simulation games to post a playthrough, each with their own link. I'd expect more of their viewers to start playing than people who came from ads, since they've already watched the game being played. I'd watch sign-ups per creator and how many of those players began a term.",
+            },
+            {
+              title: "UGC-style content",
+              body: "Run ads in the style players make themselves, such as playthroughs and reactions, against the feature explainers, with the same budget and audience. I'd expect them to hold attention longer in the feed. I'd watch three-second view rate and cost per sign-up for each style.",
+            },
           ],
         },
       ],
@@ -233,8 +269,8 @@ export const presidential: Project = {
           type: "links",
           links: [
             { label: "Play on the web", href: "https://presidential.app" },
-            { label: "TikTok", href: "https://www.tiktok.com/@presidential.app" },
-            { label: "Instagram", href: "https://www.instagram.com/presidential.app/" },
+            { label: "TikTok", href: "https://www.tiktok.com/@presidential.labs" },
+            { label: "Instagram", href: "https://www.instagram.com/presidential__hq/" },
             { label: "X", href: "https://x.com/presidential_hq" },
             { label: "Reddit", href: "https://www.reddit.com/r/playpresidential/" },
             { label: "YouTube", href: "https://www.youtube.com/@presidential_hq" },

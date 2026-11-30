@@ -613,3 +613,95 @@
     transition: none;
   }
 }
+
+/* how people got from an ad to the game: steps as cards joined by a line; a dashed gap where tracking lost them */
+.nb-funnel {
+  margin: 30px 0 34px;
+}
+.nb-funnel-path + .nb-funnel-path {
+  margin-top: 22px;
+}
+.nb-funnel-path > p {
+  margin: 0 0 10px;
+  font-size: var(--label);
+  color: var(--ink-60);
+}
+.nb-funnel ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.nb-funnel li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 12px 14px;
+  background: var(--card);
+  color: #151515;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  counter-increment: step;
+}
+.nb-funnel li > span::before {
+  content: counter(step) ". ";
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--card-muted);
+}
+/* the line from the step before */
+.nb-funnel li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -26px;
+  width: 26px;
+  border-top: 2px solid var(--ink);
+}
+.nb-funnel li.is-lost {
+  outline: 2px dashed #151515;
+  outline-offset: -6px;
+}
+.nb-funnel li.is-lost::before {
+  border-top-style: dashed;
+}
+.nb-funnel li em {
+  align-self: flex-start;
+  padding: 1px 6px;
+  background: var(--h2);
+  color: var(--on-h);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.nb-funnel figcaption {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-60);
+}
+@media (max-width: 640px) {
+  .nb-funnel ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .nb-funnel li + li::before {
+    top: -16px;
+    left: 24px;
+    width: 0;
+    height: 16px;
+    border-top: 0;
+    border-left: 2px solid var(--ink);
+  }
+  .nb-funnel li.is-lost::before {
+    border-left-style: dashed;
+  }
+}

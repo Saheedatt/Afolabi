@@ -55,6 +55,8 @@ export type Block =
   | { type: "compare"; before: { label: string; value: string }; after: { label: string; value: string }; note?: string }
   | { type: "callout"; title: string; body: string }
   | { type: "links"; links: { label: string; href: string }[] }
+  /** paths people took from an ad to playing; `lostAt` marks the step where tracking lost the visitor's source */
+  | { type: "funnel"; paths: { label: string; steps: string[]; lostAt?: number }[]; caption: string }
   | { type: "placeholder"; spec: PlaceholderSpec };
 
 export interface Section {

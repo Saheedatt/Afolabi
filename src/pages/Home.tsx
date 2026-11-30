@@ -7,7 +7,7 @@ import { TopBar } from "../components/TopBar";
 import { CvLink } from "../components/CvLink";
 import { ROLES, type RoleSlug } from "../content/roles";
 import { SITE } from "../content/site";
-import { INTRO } from "../content/home";
+import { INTRO, PROOF, SUBLINE } from "../content/home";
 
 const TITLE_START = "I build audiences ";
 const TITLE_MARK = "from zero.";
@@ -77,7 +77,8 @@ function useOnTheLines(ref: RefObject<HTMLParagraphElement | null>) {
 
 /**
  * The writing animation: "Hi, I'm Sah" is drawn in, the headline types, "from zero." is highlighted,
- * then the intro types. Once per visit, skippable, and off for people who prefer reduced motion.
+ * then the intro fades in. It takes under two seconds, plays once per visit, stops on any click, key
+ * or scroll, and is off for people who prefer reduced motion. The subline and results never wait for it.
  */
 function useWriting(ref: RefObject<HTMLElement | null>) {
   const [writing, setWriting] = useState(() => {
@@ -107,9 +108,10 @@ function useWriting(ref: RefObject<HTMLElement | null>) {
       setWriting(false);
     };
 
-    let t = 250;
+    const introEl = root.querySelector(".home-intro");
+    let t = 100;
     at(t, () => hi?.classList.add("drawn"));
-    t += 950;
+    t += 350;
     const type = (chars: Element[], speed: number, after?: () => void) =>
       chars.forEach((c, i) => {
         const prev = chars[i - 1];
@@ -120,20 +122,24 @@ function useWriting(ref: RefObject<HTMLElement | null>) {
           if (i === chars.length - 1) after?.();
         });
       });
-    type([...root.querySelectorAll("h1 .ch")], 45, () => mark?.classList.add("lit"));
-    t += 350;
-    type([...root.querySelectorAll(".home-intro .ch")], 14);
-    at(t + 700, done);
+    type([...root.querySelectorAll("h1 .ch")], 26, () => mark?.classList.add("lit"));
+    t += 150;
+    at(t, () => introEl?.classList.add("on"));
+    at(t + 450, done);
 
     const onPointer = (e: PointerEvent) => {
       if (!(e.target as Element).closest("a, button")) done();
     };
     addEventListener("keydown", done, { once: true });
     addEventListener("pointerdown", onPointer);
+    addEventListener("wheel", done, { once: true, passive: true });
+    addEventListener("touchmove", done, { once: true, passive: true });
     return () => {
       timers.forEach(clearTimeout);
       removeEventListener("keydown", done);
       removeEventListener("pointerdown", onPointer);
+      removeEventListener("wheel", done);
+      removeEventListener("touchmove", done);
     };
   }, [writing, ref]);
 
@@ -178,8 +184,19 @@ export function Home() {
             {text(TITLE_START)}
             <mark>{text(TITLE_MARK)}</mark>
           </h1>
-          <p ref={intro} className="home-intro" aria-label={writing ? INTRO : undefined}>
-            {text(INTRO)}
+          <p className="home-sub">{SUBLINE}</p>
+          <ul className="home-proof" aria-label="Results">
+            {PROOF.map((p) => (
+              <li key={p.to}>
+                <Link to={p.to}>
+                  <b>{p.value}</b>
+                  <span className="mono">{p.context}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p ref={intro} className="home-intro">
+            {INTRO}
           </p>
         </section>
 

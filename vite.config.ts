@@ -92,6 +92,8 @@ function prerenderMeta(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), prerenderMeta()],
-});
+// `vite build --ssr` builds src/entry-server.tsx for scripts/prerender.mjs; that build skips the route files and /public
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), ...(isSsrBuild ? [] : [prerenderMeta()])],
+  build: isSsrBuild ? { copyPublicDir: false } : {},
+}));

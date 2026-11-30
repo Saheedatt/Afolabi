@@ -33,7 +33,7 @@ export const fazzyD: Project = {
         {
           type: "text",
           body: [
-            "I started as the photographer, shooting each new piece. Then one evening someone bought from us on Instagram. We were sure it was a scam until the delivery went through. After that, my sister and I learned what we could from YouTube and Google: how people search on Instagram, how to name a page so it shows up, and what makes a stranger trust a small brand.",
+            "I started as the photographer, shooting each new piece. Then one evening someone bought from us on Instagram. We weren't sure we had an actual buyer until they paid and we completed the whole delivery. After that, my sister and I learned what we could from YouTube and Google: how people search on Instagram, how to name a page so it shows up, and what makes a stranger trust a small brand.",
           ],
         },
         {
@@ -49,7 +49,7 @@ export const fazzyD: Project = {
       blocks: [
         {
           type: "lead",
-          body: "Our first video to take off got about 100 likes and no sales.",
+          body: "One of our videos got about 100 likes and no sales.",
         },
         {
           type: "text",

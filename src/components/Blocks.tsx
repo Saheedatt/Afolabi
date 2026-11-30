@@ -126,6 +126,25 @@ export function BlockView({ block }: { block: Block }) {
           ))}
         </ul>
       );
+    case "funnel":
+      return (
+        <figure className="nb-funnel reveal">
+          {block.paths.map((path) => (
+            <div key={path.label} className="nb-funnel-path">
+              <p className="mono">{path.label}</p>
+              <ol>
+                {path.steps.map((step, i) => (
+                  <li key={step} className={i === path.lostAt ? "is-lost" : undefined}>
+                    {i === path.lostAt && <em className="mono">Source lost here<span className="visually-hidden">:</span></em>}
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+          <figcaption>{block.caption}</figcaption>
+        </figure>
+      );
     case "placeholder":
       return <Placeholder spec={block.spec} />;
   }

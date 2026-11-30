@@ -56,7 +56,7 @@ export const cyclewithtayo: Project = {
         {
           type: "text",
           body: [
-            "The turning point came from a conversation with Tayo about his experience at the previous rally. He had noticed that there were very few Black riders, despite HIV disproportionately affecting Black communities in Canada.",
+            "I talked to Tayo about the last rally out of curiosity, because I wanted to know what it was like. I figured more context might help me find an angle for this year's rally. He had noticed that there were very few Black riders, despite HIV disproportionately affecting Black communities in Canada.",
             "That gave the campaign a new direction. Instead of centring everything on Tayo's own ride, we could use his experience to talk about representation, encourage more Black people to see themselves in cycling, and tie that to the cause he was raising money for.",
             "We framed it as an invitation to ride, so it wouldn't read as a complaint about the rally.",
           ],
@@ -85,7 +85,7 @@ export const cyclewithtayo: Project = {
             },
             {
               title: "Keep people involved",
-              body: "During rally week, the content shifted to documenting the ride as it happened. Stories, daily updates and the articles Tayo wrote during the ride gave supporters a way to follow along, even if they weren't physically there.",
+              body: "During rally week, the content shifted to documenting the ride as it happened. Stories, highlights, daily updates and the articles Tayo wrote during the ride gave supporters a way to follow along, even if they weren't physically there.",
             },
           ],
         },
@@ -99,8 +99,8 @@ export const cyclewithtayo: Project = {
           type: "text",
           body: [
             "I planned, made and posted the content, using Tayo's footage, photos, written updates and his own stories.",
-            "That meant carousels explaining the cause, personal stories, training videos, fundraising updates and rally-week coverage.",
-            "Fundraising posts were built around donor milestones, including Honour Roll tiers and achievement-style updates, so supporters could see progress. As the deadline got closer, the stories named the exact amount left instead of asking for donations in general.",
+            "I made carousels about the cause and why it matters, a recap of last year's rally, training videos, vlogs, the fundraising announcement video and the rally-week coverage.",
+            "For the fundraising updates I took a playful approach with memes (they're in the highlights). I updated followers as more money came in, made posts that simply asked people to donate, and shared the badges we earned as we crossed certain amounts.",
           ],
         },
         { type: "subhead", body: "HIV education carousel" },
