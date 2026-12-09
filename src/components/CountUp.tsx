@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 /**
  * Counts the number inside a value like "13,000+ players" or "CA$2,513 raised" up from 0.
  * The page is rendered with the final value, so it reads correctly without JavaScript and to screen
- * readers; the count only plays for people who haven't asked for reduced motion.
+ * readers; the count only plays for people who haven't asked for reduced motion, and waits for `run`.
  */
-export function CountUp({ value, ms = 1400, delay = 0 }: { value: string; ms?: number; delay?: number }) {
+export function CountUp({ value, run = true, ms = 1100, delay = 0 }: { value: string; run?: boolean; ms?: number; delay?: number }) {
   const m = value.match(/^(\D*)([\d,]+)(.*)$/);
   const target = m ? Number(m[2].replace(/,/g, "")) : 0;
   // starts at 0 in the browser (the client renders fresh, it doesn't hydrate); null shows the final value
@@ -14,7 +14,7 @@ export function CountUp({ value, ms = 1400, delay = 0 }: { value: string; ms?: n
   );
 
   useEffect(() => {
-    if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!run || !m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let start = 0;
     const step = (t: number) => {
@@ -28,9 +28,9 @@ export function CountUp({ value, ms = 1400, delay = 0 }: { value: string; ms?: n
       clearTimeout(id);
       cancelAnimationFrame(raf);
     };
-    // the value never changes while mounted
+    // the value never changes while mounted; the count starts once `run` turns true
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [run]);
 
   if (!m) return <>{value}</>;
   const shown = n === null ? value : `${m[1]}${n.toLocaleString("en-US")}${m[3]}`;

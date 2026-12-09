@@ -21,15 +21,20 @@ const PLACES: Record<RoleSlug, { pos: CSSProperties; arrow: { w: number; h: numb
 
 const TYPED_KEY = "home-typed";
 
-/** Splits text into one span per character so the writing animation can reveal them in order. */
-function Chars({ text }: { text: string }) {
+/** Splits text into one span per word so the headline can fade in word by word. */
+function Words({ text }: { text: string }) {
   return (
     <>
-      {[...text].map((c, i) => (
-        <span key={i} className="ch" aria-hidden="true">
-          {c}
-        </span>
-      ))}
+      {/* the spaces stay as plain text between the words, so lines wrap exactly as they do afterwards */}
+      {text.split(/( )/).map((w, i) =>
+        w === " " ? (
+          " "
+        ) : w ? (
+          <span key={i} className="ch" aria-hidden="true">
+            {w}
+          </span>
+        ) : null,
+      )}
     </>
   );
 }
@@ -74,9 +79,10 @@ function useOnTheLines(ref: RefObject<HTMLParagraphElement | null>) {
 }
 
 /**
- * The writing animation: "Hi, I'm Sah" is drawn in, the headline types, "a lot of attention." is highlighted,
+ * The writing animation: "Hi, I'm Sah" is drawn in, the headline fades in word by word, "a lot of attention." is highlighted,
  * then the call to action and its buttons fade in. It takes under two seconds, plays once per visit, stops on any click, key
- * or scroll, and is off for people who prefer reduced motion. The subline and results never wait for it.
+ * or scroll, and is off for people who prefer reduced motion. The results count up only after it ends, so
+ * the two never move at the same time.
  */
 function useWriting(ref: RefObject<HTMLElement | null>) {
   const [writing, setWriting] = useState(() => {
@@ -110,18 +116,15 @@ function useWriting(ref: RefObject<HTMLElement | null>) {
     let t = 100;
     at(t, () => hi?.classList.add("drawn"));
     t += 350;
-    const type = (chars: Element[], speed: number, after?: () => void) =>
-      chars.forEach((c, i) => {
-        const prev = chars[i - 1];
-        t += speed + (/[.,:?]/.test(prev?.textContent ?? "") ? speed * 6 : 0);
-        at(t, () => {
-          prev?.classList.remove("caret");
-          c.classList.add("on", "caret");
-          if (i === chars.length - 1) after?.();
-        });
+    const words = [...root.querySelectorAll("h1 .ch")];
+    words.forEach((w, i) => {
+      t += 85;
+      at(t, () => {
+        w.classList.add("on");
+        if (i === words.length - 1) mark?.classList.add("lit");
       });
-    type([...root.querySelectorAll("h1 .ch")], 26, () => mark?.classList.add("lit"));
-    t += 150;
+    });
+    t += 350;
     at(t, () => introEl?.classList.add("on"));
     at(t + 450, done);
 
@@ -166,7 +169,7 @@ export function Home() {
     return () => document.body.classList.remove("is-home");
   }, []);
 
-  const text = (plain: string): ReactNode => (writing ? <Chars text={plain} /> : plain);
+  const text = (plain: string): ReactNode => (writing ? <Words text={plain} /> : plain);
 
   return (
     <div className="home">
@@ -188,7 +191,7 @@ export function Home() {
               <li key={p.to}>
                 <Link to={p.to}>
                   <b>
-                    <CountUp value={p.value} delay={i * 120} />
+                    <CountUp value={p.value} run={!writing} delay={i * 120} />
                   </b>
                   <span className="mono">{p.context}</span>
                 </Link>

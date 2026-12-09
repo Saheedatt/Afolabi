@@ -165,11 +165,13 @@ body.is-home {
 .is-writing .home-hi:not(.drawn) {
   clip-path: inset(0 100% 0 0);
 }
-.is-writing .ch:not(.on) {
-  visibility: hidden;
+.is-writing .ch {
+  display: inline-block;
+  transition: opacity 260ms ease-out, transform 260ms ease-out;
 }
-.is-writing .ch.caret {
-  box-shadow: 2px 0 0 var(--ink);
+.is-writing .ch:not(.on) {
+  opacity: 0;
+  transform: translateY(0.18em);
 }
 .is-writing h1 mark:not(.lit) {
   background-size: 0% 100%;
