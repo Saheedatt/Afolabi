@@ -7,7 +7,6 @@ import { TopBar } from "../components/TopBar";
 import { CvLink } from "../components/CvLink";
 import { ROLES, type RoleSlug } from "../content/roles";
 import { SITE } from "../content/site";
-import { CountUp } from "../components/CountUp";
 import { CTA, CTA_BUTTONS, PROOF, SUBLINE, TITLE_MARK, TITLE_START } from "../content/home";
 
 /** Where each role label sits around the photo on a laptop, and the hand-drawn arrow pointing at it. */
@@ -81,8 +80,7 @@ function useOnTheLines(ref: RefObject<HTMLParagraphElement | null>) {
 /**
  * The writing animation: "Hi, I'm Sah" is drawn in, the headline fades in word by word, "a lot of attention." is highlighted,
  * then the call to action and its buttons fade in. It takes under two seconds, plays once per visit, stops on any click, key
- * or scroll, and is off for people who prefer reduced motion. The results count up only after it ends, so
- * the two never move at the same time.
+ * or scroll, and is off for people who prefer reduced motion. The results never wait for it.
  */
 function useWriting(ref: RefObject<HTMLElement | null>) {
   const [writing, setWriting] = useState(() => {
@@ -187,12 +185,10 @@ export function Home() {
           </h1>
           <p className="home-sub">{SUBLINE}</p>
           <ul className="home-proof" aria-label="Results">
-            {PROOF.map((p, i) => (
+            {PROOF.map((p) => (
               <li key={p.to}>
                 <Link to={p.to}>
-                  <b>
-                    <CountUp value={p.value} run={!writing} delay={i * 120} />
-                  </b>
+                  <b>{p.value}</b>
                   <span className="mono">{p.context}</span>
                 </Link>
               </li>

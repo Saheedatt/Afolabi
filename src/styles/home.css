@@ -134,17 +134,6 @@ body.is-home {
 .home-cta-btns .btn-ghost {
   background: var(--paper);
 }
-/* the results count up from 0; the final value holds the width so nothing shifts */
-.count-up {
-  display: inline-grid;
-}
-.count-up-ghost,
-.count-up-live {
-  grid-area: 1 / 1;
-}
-.count-up-ghost {
-  visibility: hidden;
-}
 /* on paper the call to action is written on the lines */
 [data-palette="marker"] .home-intro {
   line-height: 34px;
