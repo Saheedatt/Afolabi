@@ -75,42 +75,61 @@ export function About() {
           <figcaption className="mono">Saheedat Afolabi</figcaption>
         </figure>
         <div className="about-copy">
-          <p className="reveal">I didn't set out to become a marketer.</p>
+          <p className="reveal about-hi">Hi, I'm Sah!</p>
           <p className="reveal">
-            It started with my brother's clothing brand, FazzyD. We didn't have much to work with, but we knew we needed to be
-            online if people were going to find us. I started taking pictures of the clothes, we put them on Instagram, and one
-            evening, we made our first sale online.
-          </p>
-          <p className="reveal">That was enough to make us wonder what else we could do.</p>
-          <p className="reveal">
-            My sister and I started learning everything we could find on YouTube and Google. Searchability, content, how to make
-            a page look trustworthy, how to get people to notice a product. We tried things, made mistakes, changed direction and
-            tried again.
+            I wasn't trying to become a marketer.
+            <br />I just wanted to sell clothes.
           </p>
           <p className="reveal">
-            Eventually, I realised I was interested in more than keeping a social media page active. I wanted to understand why
-            something worked, why something else didn't, and what we could do differently. That curiosity has followed me into
-            the other projects I've worked on since.
+            It all began in 2022 with FazzyD, my brother's clothing brand. We had little to work with, but we knew we needed an
+            online presence for customers to find us. So I started taking photos of the clothes in the catalogue.
+          </p>
+          <p className="reveal">And one evening, we made our first online sale.</p>
+          <p className="reveal">I can still remember blinking at the payment notification on my brother's phone.</p>
+          <p className="reveal">
+            That got us wondering, "What else can we do?"
+            <br />
+            As it turned out, quite a bit.
           </p>
           <p className="reveal">
-            These days, I work across social media, content and growth. I enjoy the research, the brainstorming, the
-            figuring-things-out part of a project. Give me a problem and I'll probably spend a little too much time thinking
-            about different ways to approach it.
+            My sister and I scoured Google and YouTube, learning how to make products easier to find, create content, make a
+            page look trustworthy and get people to notice a product.
           </p>
           <p className="reveal">
-            I'm finishing my{" "}
+            We tried things.
+            <br />
+            We made mistakes. Lots and lots of them.
+            <br />
+            Then we changed tactics and tried again.
+          </p>
+          <p className="reveal">One day, it hit me: I wanted to do more than just keep a social media page active.</p>
+          <p className="reveal">
+            I wanted to figure out why one thing worked and another didn't, and what we could do about that. I've carried that
+            curiosity into my projects ever since.
+          </p>
+          <p className="reveal">
+            These days, I work across social media, content and growth marketing. I enjoy the research, brainstorming, and
+            figuring-things-out parts of a project.
+          </p>
+          <p className="reveal">Give me a problem and I'll come up with multiple ways to approach it.</p>
+          <p className="reveal">
+            Outside marketing, I'm completing my{" "}
             <Link to="/physio" className="bit" style={{ "--c": "var(--h6)" } as CSSProperties}>
               physiotherapy degree
             </Link>{" "}
-            at the University of Lagos, and I do marketing alongside it.
+            at the University of Lagos.
           </p>
           <p className="reveal">
-            When I'm not working, I'm usually {hobby("books", "--h3", "reading a book")}, listening to my favourite{" "}
-            {hobby("sets", "--h2", "DJ sets on YouTube")} or{" "}
-            {hobby("live", "--h5", "watching old live performances by artistes like King Sunny Adé")}. I also enjoy solving
-            jigsaw puzzles. My friends call me Prof because I have a habit of explaining things, usually trying to make
-            complicated things easy to understand.
+            When I'm not working, you can find me with my nose buried in {hobby("books", "--h3", "a good book")}, listening to
+            my favourite {hobby("sets", "--h2", "DJ sets on YouTube")},{" "}
+            {hobby("live", "--h5", "watching old live performances by artists like King Sunny Adé")}, or solving a jigsaw
+            puzzle.
           </p>
+          <p className="reveal about-close">
+            Every business starts somewhere. What matters is what you do next. Finding your audience, getting them interested
+            and giving them a reason to choose you is a great start.
+          </p>
+          <p className="reveal about-close">And I'm here to help you with that.</p>
           <Link to="/bits" className="more-note reveal">
             <span className="tape" aria-hidden="true" />
             There's more of me in Bits &amp; pieces &rarr;

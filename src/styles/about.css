@@ -558,3 +558,13 @@ button.bit::after {
     transition: none !important;
   }
 }
+
+/* the new opening line and the closing lines of the story */
+.about-hi {
+  font-size: 1.35em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.about-close {
+  font-weight: 700;
+}

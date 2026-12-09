@@ -7,10 +7,8 @@ import { TopBar } from "../components/TopBar";
 import { CvLink } from "../components/CvLink";
 import { ROLES, type RoleSlug } from "../content/roles";
 import { SITE } from "../content/site";
-import { INTRO, PROOF, SUBLINE } from "../content/home";
-
-const TITLE_START = "I build audiences ";
-const TITLE_MARK = "from zero.";
+import { CountUp } from "../components/CountUp";
+import { CTA, CTA_BUTTONS, PROOF, SUBLINE, TITLE_MARK, TITLE_START } from "../content/home";
 
 /** Where each role label sits around the photo on a laptop, and the hand-drawn arrow pointing at it. */
 const PLACES: Record<RoleSlug, { pos: CSSProperties; arrow: { w: number; h: number; left: number | string; top: number; d: string } }> = {
@@ -48,7 +46,7 @@ function useLagosTime() {
   return time;
 }
 
-/** On paper, nudges the intro so every line of text sits on a notebook rule (34px apart, 30px on phones). */
+/** On paper, nudges the call to action so every line of text sits on a notebook rule (34px apart, 30px on phones). */
 function useOnTheLines(ref: RefObject<HTMLParagraphElement | null>) {
   const palette = usePalette();
   useLayoutEffect(() => {
@@ -76,8 +74,8 @@ function useOnTheLines(ref: RefObject<HTMLParagraphElement | null>) {
 }
 
 /**
- * The writing animation: "Hi, I'm Sah" is drawn in, the headline types, "from zero." is highlighted,
- * then the intro fades in. It takes under two seconds, plays once per visit, stops on any click, key
+ * The writing animation: "Hi, I'm Sah" is drawn in, the headline types, "a lot of attention." is highlighted,
+ * then the call to action and its buttons fade in. It takes under two seconds, plays once per visit, stops on any click, key
  * or scroll, and is off for people who prefer reduced motion. The subline and results never wait for it.
  */
 function useWriting(ref: RefObject<HTMLElement | null>) {
@@ -108,7 +106,7 @@ function useWriting(ref: RefObject<HTMLElement | null>) {
       setWriting(false);
     };
 
-    const introEl = root.querySelector(".home-intro");
+    const introEl = root.querySelector(".home-cta");
     let t = 100;
     at(t, () => hi?.classList.add("drawn"));
     t += 350;
@@ -186,18 +184,29 @@ export function Home() {
           </h1>
           <p className="home-sub">{SUBLINE}</p>
           <ul className="home-proof" aria-label="Results">
-            {PROOF.map((p) => (
+            {PROOF.map((p, i) => (
               <li key={p.to}>
                 <Link to={p.to}>
-                  <b>{p.value}</b>
+                  <b>
+                    <CountUp value={p.value} delay={i * 120} />
+                  </b>
                   <span className="mono">{p.context}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p ref={intro} className="home-intro">
-            {INTRO}
-          </p>
+          <div className="home-cta">
+            <p ref={intro} className="home-intro">
+              {CTA}
+            </p>
+            <p className="home-cta-btns">
+              {CTA_BUTTONS.map((b) => (
+                <Link key={b.to} to={b.to} className={`btn ${b.solid ? "btn-solid" : "btn-ghost"}`}>
+                  {b.label}
+                </Link>
+              ))}
+            </p>
+          </div>
         </section>
 
         <section className="home-stage" aria-label="What I do">

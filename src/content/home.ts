@@ -1,5 +1,9 @@
+/** The headline on Home. The marked part gets the highlighter. */
+export const TITLE_START = "Your business is about to get ";
+export const TITLE_MARK = "a lot of attention.";
+
 /** The line straight under the headline on Home. */
-export const SUBLINE = "Growth and social media marketer. Most recently the only marketer on a multiplayer game launch.";
+export const SUBLINE = "I'll help you take that attention further, turning visibility into meaningful business growth.";
 
 /** The three results under the headline on Home, each linking to its case study. */
 export const PROOF = [
@@ -8,6 +12,9 @@ export const PROOF = [
   { value: "500+ sales", context: "FazzyD clothing label", to: "/work/fazzy-d" },
 ];
 
-/** The paragraph under the headline on Home. The portfolio PDF reads it from here too. */
-export const INTRO =
-  "I started out trying to sell clothes on Instagram. Since then, I've found myself asking the same questions across different projects: what isn't working, what are we missing, and how do we get people to care enough to act?";
+/** The call to action at the end of the Home intro, with its two buttons. */
+export const CTA = "Let's get your business noticed. And growing.";
+export const CTA_BUTTONS = [
+  { label: "View my work", to: "/work", solid: true },
+  { label: "Let's talk growth!", to: "/contact", solid: false },
+];
