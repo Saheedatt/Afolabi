@@ -1,7 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router";
 import { useMeta } from "../lib/useMeta";
-import { usePalette } from "../lib/palette";
 import { Hand } from "../components/Hand";
 import { TopBar } from "../components/TopBar";
 import { CvLink } from "../components/CvLink";
@@ -48,33 +47,6 @@ function useLagosTime() {
     return () => clearInterval(id);
   }, []);
   return time;
-}
-
-/** On paper, nudges the call to action so every line of text sits on a notebook rule (34px apart, 30px on phones). */
-function useOnTheLines(ref: RefObject<HTMLParagraphElement | null>) {
-  const palette = usePalette();
-  useLayoutEffect(() => {
-    const p = ref.current;
-    if (!p) return;
-    const align = () => {
-      p.style.removeProperty("--rule-nudge");
-      if (palette !== "marker") return;
-      const phone = innerWidth <= 820;
-      const gap = phone ? 30 : 34;
-      const base = phone ? 10 : 18;
-      const probe = document.createElement("span");
-      probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-      p.prepend(probe);
-      const baseline = probe.getBoundingClientRect().top + scrollY;
-      probe.remove();
-      const target = Math.ceil((baseline - (gap - 4)) / gap) * gap + (gap - 4); // 3px above a rule
-      p.style.setProperty("--rule-nudge", `${base + target - baseline}px`);
-    };
-    align();
-    document.fonts.ready.then(align);
-    addEventListener("resize", align);
-    return () => removeEventListener("resize", align);
-  }, [palette, ref]);
 }
 
 /**
@@ -157,11 +129,9 @@ export function Home() {
   useMeta(null);
   const time = useLagosTime();
   const hello = useRef<HTMLElement>(null);
-  const intro = useRef<HTMLParagraphElement>(null);
-  useOnTheLines(intro);
   const { writing, skip } = useWriting(hello);
 
-  // the home page is the full ruled notebook page and fits one screen
+  // the home page fits one screen
   useEffect(() => {
     document.body.classList.add("is-home");
     return () => document.body.classList.remove("is-home");
@@ -195,7 +165,7 @@ export function Home() {
             ))}
           </ul>
           <div className="home-cta">
-            <p ref={intro} className="home-intro">
+            <p className="home-intro">
               {CTA}
             </p>
             <p className="home-cta-btns">
